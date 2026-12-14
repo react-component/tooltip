@@ -388,8 +388,8 @@ describe('rc-tooltip', () => {
       const tooltipArrowElement = container.querySelector('.rc-tooltip-arrow') as HTMLElement;
 
       // Verify styles
-      expect(tooltipElement).toHaveStyle({ backgroundColor: 'blue', zIndex: '1000' });
-      expect(tooltipBodyElement).toHaveStyle({ color: 'red', fontSize: '14px' });
+      expect(tooltipElement).toHaveStyle({ backgroundColor: 'rgb(0, 0, 255)', zIndex: '1000' });
+      expect(tooltipBodyElement).toHaveStyle({ color: 'rgb(255, 0, 0)', fontSize: '14px' });
       expect(tooltipArrowElement).toHaveStyle({ borderColor: 'green' });
     });
 
@@ -424,9 +424,9 @@ describe('rc-tooltip', () => {
 
       // Verify that classNames and styles work simultaneously
       expect(tooltipElement).toHaveClass('custom-root');
-      expect(tooltipElement).toHaveStyle({ backgroundColor: 'blue' });
+      expect(tooltipElement).toHaveStyle({ backgroundColor: 'rgb(0, 0, 255)' });
       expect(tooltipBodyElement).toHaveClass('custom-container');
-      expect(tooltipBodyElement).toHaveStyle({ color: 'red' });
+      expect(tooltipBodyElement).toHaveStyle({ color: 'rgb(255, 0, 0)' });
       expect(tooltipArrowElement).toHaveClass('custom-arrow');
       expect(tooltipArrowElement).toHaveStyle({ borderColor: 'green' });
     });
@@ -457,7 +457,7 @@ describe('rc-tooltip', () => {
       const tooltipArrowElement = container.querySelector('.rc-tooltip-arrow') as HTMLElement;
 
       // Verify partial configuration takes effect
-      expect(tooltipElement).toHaveStyle({ backgroundColor: 'blue' });
+      expect(tooltipElement).toHaveStyle({ backgroundColor: 'rgb(0, 0, 255)' });
       expect(tooltipBodyElement).toHaveClass('custom-container');
 
       // Verify that unconfigured elements don't have custom class names or styles
@@ -521,9 +521,9 @@ describe('rc-tooltip', () => {
 
       // Other styles still take effect
       expect(tooltipElement).toHaveClass('custom-root');
-      expect(tooltipElement).toHaveStyle({ backgroundColor: 'blue' });
+      expect(tooltipElement).toHaveStyle({ backgroundColor: 'rgb(0, 0, 255)' });
       expect(tooltipBodyElement).toHaveClass('custom-container');
-      expect(tooltipBodyElement).toHaveStyle({ color: 'red' });
+      expect(tooltipBodyElement).toHaveStyle({ color: 'rgb(255, 0, 0)' });
     });
   });
 
