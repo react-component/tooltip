@@ -63,7 +63,7 @@ npm start
 | --------------------- | ---------------------------------------------------- | ------------------- | ---------------------------------------------------------- |
 | `afterVisibleChange`  | `(visible: boolean) => void`                         | -                   | 弹层窗口可见性更改后调用。                     |
 | `align`               | AlignType                                            | `{}`                | 额外弹层对齐配置。                              |
-| `arrowContent`        | React.ReactNode                                      | -                   | 自定义箭头内容。                                      |
+| `arrowContent`        | React.ReactNode                                      | -                   | 启用箭头且 `showArrow` 配置的 `content` 为 `null` 或 `undefined` 时使用的自定义箭头内容。                                      |
 | `builtinPlacements`   | TriggerProps['builtinPlacements']                    | built-in placements | 传递给触发器的放置映射。                           |
 | `children`            | React.ReactElement                                   | -                   | 所需的触发元素。                                  |
 | `classNames`          | `Partial<Record<SemanticName, string>>`              | -                   | 根节点、箭头节点和容器节点的语义化类名。 |

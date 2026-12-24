@@ -63,7 +63,7 @@ Then open `http://localhost:8000`.
 | --------------------- | ---------------------------------------------------- | ------------------- | ---------------------------------------------------------- |
 | `afterVisibleChange`  | `(visible: boolean) => void`                         | -                   | Called after popup visibility changes.                     |
 | `align`               | AlignType                                            | `{}`                | Extra popup alignment config.                              |
-| `arrowContent`        | React.ReactNode                                      | -                   | Custom arrow content.                                      |
+| `arrowContent`        | React.ReactNode                                      | -                   | Custom arrow content used when `showArrow` is enabled and its `content` is `null` or `undefined`.                                      |
 | `builtinPlacements`   | TriggerProps['builtinPlacements']                    | built-in placements | Placement map passed to trigger.                           |
 | `children`            | React.ReactElement                                   | -                   | Required trigger element.                                  |
 | `classNames`          | `Partial<Record<SemanticName, string>>`              | -                   | Semantic class names for root, arrow, and container nodes. |
