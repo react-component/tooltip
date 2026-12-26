@@ -597,6 +597,23 @@ describe('rc-tooltip', () => {
       expect(trigger).toHaveAttribute('aria-describedby', 'existing-description');
     });
 
+    it('should not duplicate a tooltip ID already listed on the child', () => {
+      const descriptions = 'existing-description tooltip-description';
+      const renderTooltip = (visible: boolean) => (
+        <Tooltip id="tooltip-description" overlay="tooltip content" visible={visible}>
+          <button aria-describedby={descriptions}>Click me</button>
+        </Tooltip>
+      );
+      const { getByRole, rerender } = render(renderTooltip(false));
+      const trigger = getByRole('button');
+
+      expect(trigger).toHaveAttribute('aria-describedby', descriptions);
+
+      rerender(renderTooltip(true));
+      expect(trigger).toHaveAttribute('aria-describedby', descriptions);
+      expect(document.getElementById('tooltip-description')).toHaveTextContent('tooltip content');
+    });
+
     it('should set aria-describedby when overlay is a falsy but valid node like 0', () => {
       const { container } = render(
         <Tooltip overlay={0} visible>
