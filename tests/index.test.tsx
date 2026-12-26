@@ -597,6 +597,16 @@ describe('rc-tooltip', () => {
       expect(trigger).toHaveAttribute('aria-describedby', 'existing-description');
     });
 
+    it('preserves a numeric child description ID from JavaScript', () => {
+      const { getByRole } = render(
+        <Tooltip id="tip" overlay="tooltip content" visible>
+          <button aria-describedby={42 as unknown as string}>Click me</button>
+        </Tooltip>,
+      );
+
+      expect(getByRole('button')).toHaveAttribute('aria-describedby', '42 tip');
+    });
+
     it('should not duplicate a tooltip ID already listed on the child', () => {
       const descriptions = 'existing-description tooltip-description';
       const renderTooltip = (visible: boolean) => (
