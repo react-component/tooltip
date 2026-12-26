@@ -120,8 +120,12 @@ const Tooltip = React.forwardRef<TooltipRef, TooltipProps>((props, ref) => {
   // ======================== Children ========================
   const getChildren: TriggerProps['children'] = ({ open }) => {
     const child = React.Children.only(children);
-    const childAriaDescribedBy = (child.props as React.AriaAttributes)['aria-describedby'];
-    const ariaDescribedBy = [childAriaDescribedBy, overlay != null && open ? mergedId : undefined]
+    const childAriaDescribedBy = String(
+      (child.props as React.AriaAttributes)['aria-describedby'] ?? '',
+    );
+    const needsTooltipId =
+      overlay != null && open && !childAriaDescribedBy.split(/[ \t\r\n\f]+/).includes(mergedId);
+    const ariaDescribedBy = [childAriaDescribedBy, needsTooltipId ? mergedId : undefined]
       .filter(Boolean)
       .join(' ');
     const ariaProps: React.AriaAttributes = {
